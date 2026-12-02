@@ -8,7 +8,7 @@ authors:
     alias: "j2logo"
     website: "https://j2logo.com"
 version: "0.2"
-date-released: "2026-12-02"
+date-released: "2026-12-03"
 license: CC-BY-SA-4.0
 repository-code: "https://github.com/j2logo/dgc"
 url: "https://j2logo.com/desarrollo-guiado-por-contrapruebas-dgc/"

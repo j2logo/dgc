@@ -1042,7 +1042,7 @@ Hasta donde se conoce a octubre de 2026, las piezas 4, 5, 6, 7, 9 y 11 no tienen
 | Versión | Fecha | Cambios |
 |---|---|---|
 | 0.1 | 13 de Octubre de 2026 | Primera propuesta pública. |
-| 0.2 | 2 de diciembre de 2026 | Una aceptación fallida antes de integrar corrige el mismo delta; el bug tipo C queda para lo ya integrado. La aceptación puede hacerse antes o después de integrar. |
+| 0.2 | 3 de diciembre de 2026 | Una aceptación fallida antes de integrar corrige el mismo delta; el bug tipo C queda para lo ya integrado. La aceptación puede hacerse antes o después de integrar. |
 
 ---
 
