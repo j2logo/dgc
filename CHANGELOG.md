@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes del método se recogen en este fichero. Cada versión publicada tiene su etiqueta en git (`v0.1`, `v0.2`…).
 
+## [0.2] · 2026-12-02
+
+- Aceptación: si falla antes de integrar el delta, no hay bug; el mismo delta vuelve a la conversación de ejemplos y a la redacción para corregir criterios y contrapruebas (§6.1, §7 y §9.2).
+- El bug tipo C queda para los fallos de validación descubiertos cuando el cambio ya está integrado o en producción.
+
 ## [0.1] · 2026-10-13
 
 Primera propuesta pública.
@@ -17,4 +22,5 @@ Primera propuesta pública.
 - Adopción en proyectos existentes: revisión 0, caracterización y zonas.
 - Influencias, aportaciones propias y limitaciones.
 
+[0.2]: https://github.com/j2logo/dgc/releases/tag/v0.2
 [0.1]: https://github.com/j2logo/dgc/releases/tag/v0.1
