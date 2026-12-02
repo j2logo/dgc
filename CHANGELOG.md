@@ -6,6 +6,8 @@ Todos los cambios relevantes del método se recogen en este fichero. Cada versi�
 
 - Aceptación: si falla antes de integrar el delta, no hay bug; el mismo delta vuelve a la conversación de ejemplos y a la redacción para corregir criterios y contrapruebas (§6.1, §7 y §9.2).
 - El bug tipo C queda para los fallos de validación descubiertos cuando el cambio ya está integrado o en producción.
+- Cuándo se acepta: cada equipo decide si acepta antes o después de integrar, con lo que implica cada opción (§9.2).
+- Métricas: nueva métrica de aceptaciones fallidas antes de integrar, y nota sobre comparar bugs tipo C entre equipos que aceptan en momentos distintos.
 
 ## [0.1] · 2026-10-13
 

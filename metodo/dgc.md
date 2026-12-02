@@ -498,8 +498,10 @@ flowchart TD
 7. **Implementación.** El agente implementador recibe la spec vigente y los cambios del delta.
 8. **Verificación en CI.** Tests propios, contrapruebas técnicas y contrapruebas funcionales, en un entorno efímero.
 9. **Feedback** si falla (§7.1).
-10. **Aceptación.** Se comprueba con los criterios de éxito de negocio del encargo. Si no se cumplen, el mismo delta vuelve a la conversación de ejemplos para corregir sus criterios y contrapruebas. No es un bug, porque nada se ha integrado. Si el fallo se descubre cuando el cambio ya está integrado o en producción, sí es un bug tipo C (§6.1).
+10. **Aceptación.** Se comprueba con los criterios de éxito de negocio del encargo. Si no se cumplen antes de integrar, el mismo delta vuelve a la conversación de ejemplos para corregir sus criterios y contrapruebas. No es un bug, porque nada se ha integrado. Si el fallo se descubre cuando el cambio ya está integrado o en producción, sí es un bug tipo C (§6.1).
 11. **Despliegue.**
+
+El diagrama muestra la aceptación antes del despliegue, que es el orden recomendado. Cada equipo decide si acepta antes o después de integrar (§9.2).
 
 ### 7.1 Feedback por niveles
 
@@ -689,6 +691,11 @@ flowchart LR
 | **5. Fabricación** | Agentes y CI | Minutos u horas | Ejecución de control, implementación y verificación (§5–§7). El desarrollador solo interviene si hay escalado |
 | **6. Aceptación** | PO con stakeholders | Variable | Se comprueba el criterio de éxito de negocio. Si falla, el mismo delta vuelve a la conversación de ejemplos; solo es un bug tipo C si el cambio ya estaba integrado |
 
+**Cuándo se acepta.** Es una decisión de cada equipo, y lo que cambia es qué se hace si la aceptación falla:
+
+- **Antes de integrar** (recomendado si hay dónde probar). Se prueba el cambio en un entorno de staging o de preview antes de que llegue a la rama principal. Si falla, no hay bug: el mismo delta vuelve a la conversación de ejemplos y se corrigen sus criterios y contrapruebas. A cambio, exige un entorno donde probar cada delta.
+- **Después de integrar o desplegar.** Sirve cuando no hay ese entorno o cuando el criterio de éxito solo se comprueba con uso real, por ejemplo tras un *feature flag*. Si falla, el cambio ya está integrado: es un bug tipo C y se corrige con un delta nuevo.
+
 **Por qué hace falta la conformidad.** El mismo desarrollador redacta la spec y las contrapruebas. Si entiende mal una regla de negocio, el error pasa a las dos a la vez, las contrapruebas pasan y nadie lo detecta hasta producción: es el mismo fallo que DGC evita entre implementador y verificador. La conversación de ejemplos lo reduce, pero lo que se habla y lo que se escribe no siempre coinciden. La conformidad consiste en que alguien que no ha redactado los criterios los lea antes de fabricar. El PO no necesita leer código, pero sí puede leer *"si el pedido está enviado a medias, el cliente solo puede cancelar las líneas no enviadas"*.
 
 **Cómo mantenerla ligera:**
@@ -810,7 +817,8 @@ La velocidad en puntos de historia deja de tener sentido. Estas métricas miden 
 | **Tiempo en espera de conformidad** | Carga del PO | Crece de forma sostenida: la conformidad se ha convertido en cuello de botella |
 | **Tasa de escalado** (escalados / deltas) | Calidad de las specs y las contrapruebas | Tendencia creciente |
 | **Contrapruebas quemadas por delta** | Lo bien que funciona el nivel 1 de feedback | Muchas quemas en la misma capacidad: la spec de esa capacidad es confusa |
-| **Bugs en producción por tipo (A/B/C)** | Dónde falla el sistema: cobertura, precisión o validación | Muchos tipo A: faltan contrapruebas. Muchos tipo B: specs vagas. Muchos tipo C: la conversación de ejemplos no entiende el negocio |
+| **Bugs en producción por tipo (A/B/C)** | Dónde falla el sistema: cobertura, precisión o validación | Muchos tipo A: faltan contrapruebas. Muchos tipo B: specs vagas. Muchos tipo C: la conversación de ejemplos no entiende el negocio. Con la aceptación tras integrar, los tipo C incluyen lo que antes de integrar habría sido una corrección del delta, así que las cifras solo se comparan entre equipos que aceptan en el mismo momento |
+| **Aceptaciones fallidas antes de integrar** | Lo bien que la conversación de ejemplos y la conformidad capturan el negocio, antes de que el fallo llegue a producción | Tendencia creciente: los ejemplos o la conformidad no recogen el criterio de éxito |
 | **Deltas sin revisión humana del código** (%) | Confianza acumulada en la verificación | — (es el objetivo, ver §10) |
 | **Criterios sin cubrir** | Huecos en la verificación | Cualquier valor distinto de cero en capacidades activas |
 
@@ -1034,7 +1042,7 @@ Hasta donde se conoce a octubre de 2026, las piezas 4, 5, 6, 7, 9 y 11 no tienen
 | Versión | Fecha | Cambios |
 |---|---|---|
 | 0.1 | 13 de Octubre de 2026 | Primera propuesta pública. |
-| 0.2 | 2 de diciembre de 2026 | Una aceptación fallida antes de integrar corrige el mismo delta; el bug tipo C queda para lo ya integrado. |
+| 0.2 | 2 de diciembre de 2026 | Una aceptación fallida antes de integrar corrige el mismo delta; el bug tipo C queda para lo ya integrado. La aceptación puede hacerse antes o después de integrar. |
 
 ---
 
