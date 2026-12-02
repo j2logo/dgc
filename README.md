@@ -1,7 +1,7 @@
 # Desarrollo Guiado por Contrapruebas (DGC)
 
 [![Licencia: CC BY-SA 4.0](https://img.shields.io/badge/licencia-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE)
-![Versión](https://img.shields.io/badge/versión-0.1-blue.svg)
+![Versión](https://img.shields.io/badge/versión-0.2-blue.svg)
 ![Estado](https://img.shields.io/badge/estado-propuesta-orange.svg)
 
 **DGC es una metodología de desarrollo de software con agentes de IA cuyo objetivo es garantizar que el código generado cumple su especificación sin requerir revisión humana.** La especificación es la única fuente de verdad y las pruebas de aceptación, definidas por personas, son inaccesibles al agente implementador.
@@ -41,7 +41,7 @@ DGC es una guía, no una camisa de fuerza. Distingue entre **principios**, que s
 
 ## Estado
 
-**Propuesta v0.1.** Se está aplicando en **MaIA**, su implementación de referencia. Los resultados se publican en la [página de DGC](https://j2logo.com/desarrollo-guiado-por-contrapruebas-dgc/).
+**Propuesta v0.2.** Se está aplicando en **MaIA**, su implementación de referencia. Los resultados se publican en la [página de DGC](https://j2logo.com/desarrollo-guiado-por-contrapruebas-dgc/).
 
 El texto canónico está en español.
 
@@ -57,7 +57,7 @@ Antes de contribuir, lee [`CONTRIBUTING.md`](CONTRIBUTING.md): explica cómo se 
 
 ## Cómo citar
 
-> Juanjo Lozano Gómez (j2logo). *Desarrollo Guiado por Contrapruebas (DGC)*, v0.1, 2026. https://github.com/j2logo/dgc
+> Juanjo Lozano Gómez (j2logo). *Desarrollo Guiado por Contrapruebas (DGC)*, v0.2, 2026. https://github.com/j2logo/dgc
 
 GitHub ofrece también el botón *Cite this repository*, generado a partir de [`CITATION.cff`](CITATION.cff).
 
