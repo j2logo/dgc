@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes del método se recogen en este fichero. Cada versión publicada tiene su etiqueta en git (`v0.1`, `v0.2`…).
 
+## [0.3] · 2026-12-23
+
+- Un proyecto que nace con DGC no necesita revisión humana del código: las contrapruebas existen desde el primer delta y las decisiones técnicas se comprueban con contrapruebas técnicas y gates del pipeline (§10).
+- La retirada gradual de la revisión humana queda para los proyectos existentes que adoptan DGC; la zona heredada sigue con el proceso de siempre (§10 y §11.3).
+- Roles y capacidad del equipo: la revisión de código del desarrollador solo aplica en proyectos existentes (§9).
+- Aportaciones propias actualizadas en consecuencia (§12).
+
 ## [0.2] · 2026-12-03
 
 - Aceptación: si falla antes de integrar el delta, no hay bug; el mismo delta vuelve a la conversación de ejemplos y a la redacción para corregir criterios y contrapruebas (§6.1, §7 y §9.2).
@@ -24,5 +31,6 @@ Primera propuesta pública.
 - Adopción en proyectos existentes: revisión 0, caracterización y zonas.
 - Influencias, aportaciones propias y limitaciones.
 
+[0.3]: https://github.com/j2logo/dgc/releases/tag/v0.3
 [0.2]: https://github.com/j2logo/dgc/releases/tag/v0.2
 [0.1]: https://github.com/j2logo/dgc/releases/tag/v0.1
