@@ -1,7 +1,7 @@
 # Desarrollo Guiado por Contrapruebas (DGC)
 
 [![Licencia: CC BY-SA 4.0](https://img.shields.io/badge/licencia-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE)
-![Versión](https://img.shields.io/badge/versión-0.2-blue.svg)
+![Versión](https://img.shields.io/badge/versión-0.3-blue.svg)
 ![Estado](https://img.shields.io/badge/estado-propuesta-orange.svg)
 
 **DGC es una metodología de desarrollo de software con agentes de IA cuyo objetivo es garantizar que el código generado cumple su especificación sin requerir revisión humana.** La especificación es la única fuente de verdad y las pruebas de aceptación, definidas por personas, son inaccesibles al agente implementador.
@@ -28,7 +28,7 @@ DGC propone que la verificación funcione como un examen: una autoridad independ
 2. **La verificación es independiente de quien implementa.** Cada criterio se comprueba con **contrapruebas**: ejemplos concretos que decide una persona (los escribe o los aprueba), que se ejecutan contra el sistema desde fuera y que el agente implementador nunca ve.
 3. **El trabajo avanza por deltas.** Cada cambio es un **delta** tipado (adición, enmienda, derogación, bug, refactor o cimientos) que modifica la especificación y sus contrapruebas antes de tocar el código.
 
-El método cubre además el feedback al agente cuando una contraprueba falla, la organización del trabajo del equipo, la retirada gradual de la revisión humana y la adopción en proyectos existentes.
+El método cubre además el feedback al agente cuando una contraprueba falla, la organización del trabajo del equipo y la adopción en proyectos existentes, con la retirada gradual de la revisión humana.
 
 DGC es una guía, no una camisa de fuerza. Distingue entre **principios**, que son obligatorios (por ejemplo, que el agente implementador no pueda acceder a las contrapruebas), y **prácticas**, que son la forma recomendada de cumplirlos (cómo organizar repositorios, ramas y pipeline). Cada equipo puede adaptar las prácticas a su contexto siempre que respete los principios.
 
@@ -41,7 +41,7 @@ DGC es una guía, no una camisa de fuerza. Distingue entre **principios**, que s
 
 ## Estado
 
-**Propuesta v0.2.** Se está aplicando en **MaIA**, su implementación de referencia. Los resultados se publican en la [página de DGC](https://j2logo.com/desarrollo-guiado-por-contrapruebas-dgc/).
+**Propuesta v0.3.** Se está aplicando en **MaIA**, su implementación de referencia. Los resultados se publican en la [página de DGC](https://j2logo.com/desarrollo-guiado-por-contrapruebas-dgc/).
 
 El texto canónico está en español.
 
@@ -57,7 +57,7 @@ Antes de contribuir, lee [`CONTRIBUTING.md`](CONTRIBUTING.md): explica cómo se 
 
 ## Cómo citar
 
-> Juanjo Lozano Gómez (j2logo). *Desarrollo Guiado por Contrapruebas (DGC)*, v0.2, 2026. https://github.com/j2logo/dgc
+> Juanjo Lozano Gómez (j2logo). *Desarrollo Guiado por Contrapruebas (DGC)*, v0.3, 2026. https://github.com/j2logo/dgc
 
 GitHub ofrece también el botón *Cite this repository*, generado a partir de [`CITATION.cff`](CITATION.cff).
 

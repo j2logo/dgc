@@ -1,9 +1,9 @@
 # Desarrollo Guiado por Contrapruebas (DGC)
 
-**Propuesta v0.1** · Octubre de 2026
+**Propuesta v0.3** · Diciembre de 2026
 **Autor:** Juanjo Lozano Gómez ([j2logo](https://j2logo.com))
 **Página del método:** [Desarrollo Guiado por Contrapruebas](https://j2logo.com/desarrollo-guiado-por-contrapruebas-dgc/)
-**Estado:** propuesta v0.1. Se está validando en **MaIA**, su implementación de referencia, una software factory de agentes.
+**Estado:** propuesta v0.3. Se está validando en **MaIA**, su implementación de referencia, una software factory de agentes.
 **Licencia:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Puedes usar, adaptar y redistribuir este texto siempre que cites la autoría y publiques las versiones derivadas con esta misma licencia.
 
 ---
@@ -741,7 +741,7 @@ Los roles describen responsabilidades, no puestos. En un equipo pequeño una mis
 | Rol | Responsabilidad | Equivalente aproximado hoy |
 |---|---|---|
 | **Product Owner** | Hace los encargos con los stakeholders, decide las reglas de negocio en la conversación de ejemplos, da la conformidad y hace la aceptación | Product Owner / Product Manager |
-| **Desarrollador** | Conversa los ejemplos con el PO, redacta los deltas (capacidades, criterios, restricciones y contrapruebas), resuelve escalados, caracteriza el código heredado y revisa código mientras no se haya retirado la revisión | Desarrollador, analista funcional |
+| **Desarrollador** | Conversa los ejemplos con el PO, redacta los deltas (capacidades, criterios, restricciones y contrapruebas), resuelve escalados, caracteriza el código heredado y, en proyectos existentes, revisa código mientras no se haya retirado la revisión (§10) | Desarrollador, analista funcional |
 | **Responsable de verificación** | Mantiene la librería de pasos y el entorno efímero. Revisa los *step definitions* que escribe el agente verificador. Audita al verificador (ejecución de control, mutation testing). Decide cuándo quemar una contraprueba | QA, SDET |
 | **Responsable de sistema** | Mantiene la spec de sistema: stack, arquitectura, decisiones técnicas y contrapruebas técnicas. Diseña y protege el pipeline. Lleva los deltas de cimientos | Tech lead, arquitecto |
 | **Operador de la factory** | Cuida el flujo: límites WIP, escalados abiertos, métricas y coste de agentes. Prepara la revisión de la factory | Engineering Manager |
@@ -768,7 +768,7 @@ La fabricación es asíncrona, así que el desarrollador no espera a que termine
 | Redactar deltas | ~40 % |
 | Conversaciones de ejemplos | ~10–15 % |
 | Resolver escalados | ~15 % |
-| Revisar código (mientras no se retire, §10) | ~15 %, decreciente |
+| Revisar código en proyectos existentes (mientras no se retire, §10) | ~15 %, decreciente; nada en un proyecto que nace con DGC |
 | Caracterizar código heredado | Variable, según la zona |
 | Mejorar la factory (pasos, plantillas, pipeline) | ~10 % |
 
@@ -840,11 +840,15 @@ Es decir: se aprende el sistema escribiendo el examen, no la solución. Queda pe
 
 ## 10. Retirar la revisión humana sin saltos de fe
 
-El objetivo de DGC es que no haga falta revisar el código a mano. Pero no se llega ahí de golpe:
+El objetivo de DGC es que no haga falta revisar el código a mano. Cuánto cuesta llegar ahí depende de cómo empieza el proyecto.
+
+**Un proyecto que nace con DGC no necesita revisión humana del código.** Cada criterio de la spec tiene sus contrapruebas desde el primer delta, el agente implementador nunca las ve y las decisiones técnicas se comprueban con contrapruebas técnicas y gates del pipeline. Si un delta pasa la verificación, hace lo que dice la spec, y cómo esté escrito por dentro no necesita que lo lea una persona.
+
+**Un proyecto existente que adopta DGC (§11) sí necesita revisión al principio**, porque el código hace cosas que ninguna spec describe y que ninguna contraprueba comprueba. Ahí la revisión no se retira de golpe:
 
 1. **Mientras se siga revisando a mano, la revisión es un instrumento de medida.** Cada problema que encuentra el humano y que el pipeline dejó pasar es una contraprueba o un gate que falta. Se añade.
 2. **Cuando la revisión manual pasa varias iteraciones sin encontrar nada**, ha dejado de aportar y se puede retirar con datos que lo justifican.
-3. **Se retira por zonas, no de golpe.** Primero en las capacidades con más historial y menos riesgo; las de autenticación, pagos o datos sensibles, al final.
+3. **Se retira por zonas, no de golpe.** Primero en las capacidades con más historial y menos riesgo; las de autenticación, pagos o datos sensibles, al final. La zona heredada (§11.3), sin revisión 0, sigue con el proceso de siempre.
 
 Hay precedentes de retirada gradual medida. Vercel clasificó los PR por riesgo, empezó en modo silencioso y llegó a que el 58 % se integrase sin revisión humana, sin reversiones en los aprobados automáticamente. Rewind usó un modo sombra en el que solo retiró la revisión cuando el acuerdo entre revisión automática y humana superaba el 90 %. DGC añade que cada desacuerdo se convierte en una contraprueba o un gate nuevo.
 
@@ -940,7 +944,7 @@ Lo que esta propuesta aporta es la **combinación** y estas piezas concretas:
 7. **Definición de refactor** como delta con las contrapruebas funcionales congeladas.
 8. **Nivel sistema frente a nivel capacidad** y el **delta de cimientos** como lugar para el scaffolding y las decisiones técnicas.
 9. **Vinculación entre repos por rama de delta**, sin números de revisión manuales.
-10. **Retirada gradual de la revisión humana** usándola como instrumento de medida: cada hallazgo se convierte en contraprueba o gate.
+10. **Sin revisión humana del código en proyectos que nacen con DGC**, y **retirada gradual** en los proyectos existentes, usando la revisión como instrumento de medida: cada hallazgo se convierte en contraprueba o gate.
 11. **Adopción en proyectos existentes** mediante revisión 0, caracterización y zonas.
 12. **Organización del trabajo alrededor del tiempo humano**: recorrido de seis momentos por delta con una conformidad independiente antes de fabricar cuando cambian criterios, límites WIP solo en momentos humanos, escalados resueltos al momento y analizados como mecanismo de aprendizaje, y métricas propias.
 
@@ -1043,6 +1047,7 @@ Hasta donde se conoce a octubre de 2026, las piezas 4, 5, 6, 7, 9 y 11 no tienen
 |---|---|---|
 | 0.1 | 13 de Octubre de 2026 | Primera propuesta pública. |
 | 0.2 | 3 de diciembre de 2026 | Una aceptación fallida antes de integrar corrige el mismo delta; el bug tipo C queda para lo ya integrado. La aceptación puede hacerse antes o después de integrar. |
+| 0.3 | 23 de diciembre de 2026 | Un proyecto que nace con DGC no necesita revisión humana del código. La retirada gradual de la revisión (§10) queda para los proyectos existentes que adoptan DGC. |
 
 ---
 
